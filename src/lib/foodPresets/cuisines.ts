@@ -1,280 +1,71 @@
 import type { CuisinePackId } from './packs';
 
-export interface CuisineOption {
+export interface CuisineCategory {
   id: string;
   name: string;
-  description: string;
-  countryCode: string;
-  countryName: string;
-  regionName: string;
   keywords: string[];
   packId?: CuisinePackId;
 }
 
-export interface CuisineRegionGroup {
-  regionName: string;
-  cuisines: CuisineOption[];
-}
-
-export interface CuisineCountryGroup {
-  countryCode: string;
-  countryName: string;
-  regions: CuisineRegionGroup[];
-}
-
-export const CUISINE_CATALOG: CuisineCountryGroup[] = [
+export const CUISINE_CATEGORIES: CuisineCategory[] = [
   {
-    countryCode: 'ET',
-    countryName: 'Ethiopia',
-    regions: [
-      {
-        regionName: 'Northern Highlands',
-        cuisines: [
-          {
-            id: 'ethiopia:amhara',
-            name: 'Amhara Cuisine',
-            description: 'Injera, shiro, misir wat, key wat, doro wat, gomen',
-            countryCode: 'ET',
-            countryName: 'Ethiopia',
-            regionName: 'Northern Highlands',
-            keywords: ['injera', 'shiro', 'misir', 'doro', 'key wat', 'gomen', 'teff', 'niter kibbeh'],
-            packId: 'ethiopian_eritrean',
-          },
-          {
-            id: 'ethiopia:tigray',
-            name: 'Tigrayan Cuisine',
-            description: 'Tsebhi, injera, tihlo, hilbet, kitcha',
-            countryCode: 'ET',
-            countryName: 'Ethiopia',
-            regionName: 'Northern Highlands',
-            keywords: ['injera', 'tsebhi', 'tihlo', 'hilbet', 'kitcha', 'shiro', 'teff'],
-            packId: 'ethiopian_eritrean',
-          },
-        ],
-      },
-      {
-        regionName: 'Central & Oromia',
-        cuisines: [
-          {
-            id: 'ethiopia:oromia',
-            name: 'Oromo Cuisine',
-            description: 'Chechebsa, chuko, genfo, marqa, tibs',
-            countryCode: 'ET',
-            countryName: 'Ethiopia',
-            regionName: 'Central & Oromia',
-            keywords: ['chechebsa', 'genfo', 'tibs', 'kitfo', 'injera', 'barley'],
-            packId: 'ethiopian_eritrean',
-          },
-          {
-            id: 'ethiopia:addis',
-            name: 'Addis Ababa / Urban Ethiopian',
-            description: 'Beyaynetu, firfir, shekla tibs, shiro, kik alicha',
-            countryCode: 'ET',
-            countryName: 'Ethiopia',
-            regionName: 'Central & Oromia',
-            keywords: ['beyaynetu', 'firfir', 'tibs', 'shiro', 'alicha', 'injera', 'lentil'],
-            packId: 'ethiopian_eritrean',
-          },
-        ],
-      },
-      {
-        regionName: 'Southern & Western',
-        cuisines: [
-          {
-            id: 'ethiopia:snnpr',
-            name: 'Southern (Gurage, Sidama & Wolaita)',
-            description: 'Kitfo, kocho, bulla, gomen, ayib',
-            countryCode: 'ET',
-            countryName: 'Ethiopia',
-            regionName: 'Southern & Western',
-            keywords: ['kitfo', 'kocho', 'bulla', 'ayib', 'gomen', 'cheese'],
-            packId: 'ethiopian_eritrean',
-          },
-        ],
-      },
-      {
-        regionName: 'Eastern',
-        cuisines: [
-          {
-            id: 'ethiopia:harari_somali',
-            name: 'Harari & Somali-Ethiopian',
-            description: 'Bariis, sambusa, hulbat, spiced rice & grilled meats',
-            countryCode: 'ET',
-            countryName: 'Ethiopia',
-            regionName: 'Eastern',
-            keywords: ['rice', 'sambusa', 'tibs', 'goat', 'lamb', 'spiced'],
-            packId: 'ethiopian_eritrean',
-          },
-        ],
-      },
-    ],
+    id: 'ethiopian_eritrean',
+    name: 'Ethiopian & Eritrean',
+    keywords: ['injera', 'shiro', 'misir', 'tibs', 'kitfo', 'doro', 'gomen', 'zigni', 'teff'],
+    packId: 'ethiopian_eritrean',
   },
   {
-    countryCode: 'ER',
-    countryName: 'Eritrea',
-    regions: [
-      {
-        regionName: 'Highlands & Red Sea Coast',
-        cuisines: [
-          {
-            id: 'eritrea:eritrean',
-            name: 'Eritrean Cuisine',
-            description: "Zigni, tsebhi dorho, kitcha fit-fit, shiro, ga'at",
-            countryCode: 'ER',
-            countryName: 'Eritrea',
-            regionName: 'Highlands & Red Sea Coast',
-            keywords: ['zigni', 'tsebhi', 'kitcha', 'shiro', 'injera', 'fit-fit', 'lentil'],
-            packId: 'ethiopian_eritrean',
-          },
-        ],
-      },
-    ],
+    id: 'african',
+    name: 'African',
+    keywords: ['jollof', 'plantain', 'fufu', 'egusi', 'suya', 'cassava', 'millet', 'sorghum'],
   },
   {
-    countryCode: 'IN',
-    countryName: 'India',
-    regions: [
-      {
-        regionName: 'North & South India',
-        cuisines: [
-          {
-            id: 'india:north',
-            name: 'North Indian',
-            description: 'Dal, roti, paneer, tandoori chicken, basmati rice',
-            countryCode: 'IN',
-            countryName: 'India',
-            regionName: 'North & South India',
-            keywords: ['dal', 'lentil', 'roti', 'paneer', 'tandoori', 'basmati', 'chicken', 'curry'],
-          },
-          {
-            id: 'india:south',
-            name: 'South Indian',
-            description: 'Dosa, idli, sambar, coconut dishes, rice',
-            countryCode: 'IN',
-            countryName: 'India',
-            regionName: 'North & South India',
-            keywords: ['dosa', 'idli', 'sambar', 'rice', 'coconut', 'lentil'],
-          },
-        ],
-      },
-    ],
+    id: 'latin_american',
+    name: 'Latin American',
+    keywords: ['tortilla', 'black beans', 'plantain', 'avocado', 'salsa', 'taco', 'arepa', 'quinoa'],
   },
   {
-    countryCode: 'MX',
-    countryName: 'Mexico',
-    regions: [
-      {
-        regionName: 'Central & Northern Mexico',
-        cuisines: [
-          {
-            id: 'mexico:mexican',
-            name: 'Mexican Cuisine',
-            description: 'Corn tortillas, black beans, carne asada, avocado, salsa',
-            countryCode: 'MX',
-            countryName: 'Mexico',
-            regionName: 'Central & Northern Mexico',
-            keywords: ['tortilla', 'beans', 'avocado', 'salsa', 'taco', 'rice', 'chicken'],
-          },
-        ],
-      },
-    ],
+    id: 'middle_eastern',
+    name: 'Middle Eastern',
+    keywords: ['hummus', 'falafel', 'shawarma', 'tahini', 'pita', 'chickpea', 'lamb'],
   },
   {
-    countryCode: 'LB',
-    countryName: 'Middle East',
-    regions: [
-      {
-        regionName: 'Levant & Arabian Peninsula',
-        cuisines: [
-          {
-            id: 'middle_east:levantine',
-            name: 'Levantine & Arabic',
-            description: 'Hummus, falafel, shawarma, tahini, pita, grilled meats',
-            countryCode: 'LB',
-            countryName: 'Middle East',
-            regionName: 'Levant & Arabian Peninsula',
-            keywords: ['hummus', 'falafel', 'chickpea', 'tahini', 'pita', 'lamb', 'chicken'],
-          },
-        ],
-      },
-    ],
+    id: 'mediterranean',
+    name: 'Mediterranean',
+    keywords: ['olive', 'yogurt', 'feta', 'salmon', 'chickpea', 'lentil', 'couscous'],
   },
   {
-    countryCode: 'GR',
-    countryName: 'Mediterranean',
-    regions: [
-      {
-        regionName: 'Southern Europe & Aegean',
-        cuisines: [
-          {
-            id: 'mediterranean:mediterranean',
-            name: 'Mediterranean',
-            description: 'Olive oil, Greek yogurt, grilled fish, legumes, feta',
-            countryCode: 'GR',
-            countryName: 'Mediterranean',
-            regionName: 'Southern Europe & Aegean',
-            keywords: ['olive', 'yogurt', 'feta', 'salmon', 'chickpea', 'quinoa', 'lentil'],
-          },
-        ],
-      },
-    ],
+    id: 'south_asian',
+    name: 'South Asian',
+    keywords: ['dal', 'lentil', 'roti', 'paneer', 'tandoori', 'basmati', 'curry', 'dosa'],
   },
   {
-    countryCode: 'JP',
-    countryName: 'East Asia',
-    regions: [
-      {
-        regionName: 'Japan & Korea',
-        cuisines: [
-          {
-            id: 'east_asia:japanese_korean',
-            name: 'Japanese & Korean',
-            description: 'Rice, salmon, tofu, edamame, kimchi, noodles',
-            countryCode: 'JP',
-            countryName: 'East Asia',
-            regionName: 'Japan & Korea',
-            keywords: ['rice', 'salmon', 'tofu', 'edamame', 'noodle', 'soy', 'beef'],
-          },
-        ],
-      },
-    ],
+    id: 'east_asian',
+    name: 'East Asian',
+    keywords: ['rice', 'tofu', 'edamame', 'noodle', 'salmon', 'soy', 'kimchi'],
+  },
+  {
+    id: 'european',
+    name: 'European',
+    keywords: ['bread', 'cheese', 'pasta', 'potato', 'oats', 'beef', 'pork'],
+  },
+  {
+    id: 'north_american',
+    name: 'North American',
+    keywords: ['chicken', 'turkey', 'oatmeal', 'peanut butter', 'burger', 'sweet potato'],
   },
 ];
 
-export const ALL_CUISINES: CuisineOption[] = CUISINE_CATALOG.flatMap((country) =>
-  country.regions.flatMap((region) => region.cuisines),
-);
-
-export function findCuisineById(id: string): CuisineOption | undefined {
-  return ALL_CUISINES.find((c) => c.id === id);
+export function findCuisineById(id: string): CuisineCategory | undefined {
+  return CUISINE_CATEGORIES.find((c) => c.id === id);
 }
 
-export function searchCuisineCatalog(query: string): CuisineCountryGroup[] {
+export function searchCuisineCategories(query: string): CuisineCategory[] {
   const q = query.trim().toLowerCase();
-  if (!q) return CUISINE_CATALOG;
-  const out: CuisineCountryGroup[] = [];
-  for (const country of CUISINE_CATALOG) {
-    const countryMatches = country.countryName.toLowerCase().includes(q);
-    const regions: CuisineRegionGroup[] = [];
-    for (const region of country.regions) {
-      const regionMatches = region.regionName.toLowerCase().includes(q);
-      const cuisines = region.cuisines.filter(
-        (c) =>
-          countryMatches ||
-          regionMatches ||
-          c.name.toLowerCase().includes(q) ||
-          c.description.toLowerCase().includes(q) ||
-          c.keywords.some((k) => k.toLowerCase().includes(q)),
-      );
-      if (cuisines.length > 0) {
-        regions.push({ regionName: region.regionName, cuisines });
-      }
-    }
-    if (regions.length > 0) {
-      out.push({ countryCode: country.countryCode, countryName: country.countryName, regions });
-    }
-  }
-  return out;
+  if (!q) return CUISINE_CATEGORIES;
+  return CUISINE_CATEGORIES.filter(
+    (c) => c.name.toLowerCase().includes(q) || c.keywords.some((kw) => kw.includes(q)),
+  );
 }
 
 export function getEnabledPacksFromCuisines(selectedIds: string[]): CuisinePackId[] {

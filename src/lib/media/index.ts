@@ -20,6 +20,14 @@ export function isDataSaverEnabled(): boolean {
   return Boolean(conn?.saveData);
 }
 
+export function normalizeMediaUrl(url: string | undefined): string {
+  if (!url) return '';
+  if (url.startsWith('http://') || url.startsWith('https://') || url.startsWith('data:') || url.startsWith('/')) {
+    return url;
+  }
+  return `/${url.replace(/^\.\//, '')}`;
+}
+
 /**
  * Provider-agnostic media resolver. Reads self-hosted Free Exercise DB WebP frames
  * and falls back cleanly to MuscleMap when an exercise has no images.
@@ -33,13 +41,13 @@ export function resolveExerciseMedia(
     (m) => allowUnverified || m.commercialOk,
   );
   const startPaused = prefersReducedMotion() || isDataSaverEnabled();
-  const frames = candidates.map((c) => c.url).filter(Boolean);
+  const frames = candidates.map((c) => normalizeMediaUrl(c.url)).filter(Boolean);
 
   if (frames.length >= 2) {
     return {
       mode: 'frames',
       frames,
-      posterUrl: candidates[0]?.posterUrl,
+      posterUrl: normalizeMediaUrl(candidates[0]?.posterUrl) || undefined,
       attributionText: candidates[0]?.attributionText,
       commercialOk: candidates.every((c) => c.commercialOk),
       startPaused,
@@ -50,7 +58,7 @@ export function resolveExerciseMedia(
     return {
       mode: 'image',
       frames,
-      posterUrl: candidates[0]?.posterUrl,
+      posterUrl: normalizeMediaUrl(candidates[0]?.posterUrl) || undefined,
       attributionText: candidates[0]?.attributionText,
       commercialOk: Boolean(candidates[0]?.commercialOk),
       startPaused: true,

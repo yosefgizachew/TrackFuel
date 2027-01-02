@@ -252,6 +252,8 @@ describe('PR math & weekly hard sets', () => {
       'high-cable-fly-crossovers',
       'turkish-get-up-kettlebell',
       'iso-lateral-chest-press-machine',
+      'iso-lateral-row-machine',
+      'fan-bike',
       'lying-neck-curls-weighted',
       'lying-neck-extension-weighted',
       'seated-cable-row-v-grip-cable',
@@ -260,7 +262,8 @@ describe('PR math & weekly hard sets', () => {
       const ex = BUILTIN_EXERCISES.find((e) => e.id === id);
       expect(ex?.media.length).toBeGreaterThanOrEqual(2);
       for (const m of ex?.media ?? []) {
-        const rel = m.url.replace(/^\.\//, '');
+        expect(m.url.startsWith('/media/')).toBe(true);
+        const rel = m.url.replace(/^\//, '');
         expect(existsSync(resolve(process.cwd(), 'static', rel))).toBe(true);
       }
     }

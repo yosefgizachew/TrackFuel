@@ -1,5 +1,6 @@
 <script lang="ts">
   import type { ExerciseRecord } from '#lib/exercises/types';
+  import { normalizeMediaUrl } from '#lib/media/index';
   import MuscleMap from './MuscleMap.svelte';
 
   interface Props {
@@ -11,7 +12,9 @@
 
   let imageError = $state(false);
 
-  const thumbUrl = $derived(exercise.media?.[0]?.posterUrl ?? exercise.media?.[0]?.url ?? null);
+  const thumbUrl = $derived(
+    normalizeMediaUrl(exercise.media?.[0]?.posterUrl ?? exercise.media?.[0]?.url) || null,
+  );
   const boxClass = $derived(
     size === 'sm'
       ? 'h-10 w-10 rounded-lg'

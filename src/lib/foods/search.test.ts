@@ -64,16 +64,22 @@ describe('food search ranking with cuisine packs', () => {
     expect(onHits[0]?.packId).toBe('ethiopian_eritrean');
   });
 
-  it('supports Country -> Region -> Cuisine search and prioritizes preferred cuisines without blocking other foods', async () => {
-    const { searchCuisineCatalog } = await import('#lib/foodPresets/cuisines');
+  it('supports broad multi-select cuisine categories and prioritizes preferred cuisines without blocking other foods', async () => {
+    const { CUISINE_CATEGORIES, searchCuisineCategories } = await import('#lib/foodPresets/cuisines');
 
-    const tigray = searchCuisineCatalog('Tigray');
-    expect(tigray[0]?.countryName).toBe('Ethiopia');
-    expect(tigray[0]?.regions[0]?.cuisines[0]?.id).toBe('ethiopia:tigray');
+    expect(CUISINE_CATEGORIES.map((c) => c.name)).toEqual([
+      'Ethiopian & Eritrean',
+      'African',
+      'Latin American',
+      'Middle Eastern',
+      'Mediterranean',
+      'South Asian',
+      'East Asian',
+      'European',
+      'North American',
+    ]);
 
-    const eritrea = searchCuisineCatalog('Eritrea');
-    expect(eritrea[0]?.countryName).toBe('Eritrea');
-    expect(eritrea[0]?.regions[0]?.cuisines[0]?.id).toBe('eritrea:eritrean');
+    expect(searchCuisineCategories('Ethiopian')[0]?.id).toBe('ethiopian_eritrean');
 
     const mixedUsda: CompactUsdaTuple[] = [
       ['10', 'FNDDS', 'White Rice, Cooked', 130, 2.7, 28, 0.3, [['1 cup', 158]]],
@@ -82,7 +88,7 @@ describe('food search ranking with cuisine packs', () => {
     const prioritized = rankLocalFoodHits('rice', {
       customFoods: [],
       enabledCuisinePacks: [],
-      preferredCuisines: ['ethiopia:amhara', 'east_asia:japanese_korean'],
+      preferredCuisines: ['ethiopian_eritrean', 'east_asian'],
       usdaRows: mixedUsda,
     });
     expect(prioritized.some((h) => h.id === 'usda-10')).toBe(true);
@@ -91,7 +97,7 @@ describe('food search ranking with cuisine packs', () => {
     const nonPreferred = rankLocalFoodHits('salmon', {
       customFoods: [],
       enabledCuisinePacks: [],
-      preferredCuisines: ['ethiopia:amhara'],
+      preferredCuisines: ['ethiopian_eritrean'],
       usdaRows: mixedUsda,
     });
     expect(nonPreferred.some((h) => h.id === 'usda-11')).toBe(true);

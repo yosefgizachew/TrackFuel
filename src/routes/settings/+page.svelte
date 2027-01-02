@@ -5,9 +5,8 @@ import { APP_NAME, BUILD_STAMP } from '#lib/brand';
 import { formatExerciseName, type ExerciseNameStyle } from '#lib/exercises/index';
 import {
   findCuisineById,
-  searchCuisineCatalog,
+  searchCuisineCategories,
 } from '#lib/foodPresets/cuisines';
-import { CUISINE_PACKS, type CuisinePackId } from '#lib/foodPresets/packs';
 import { COUNTRY_OPTIONS, type FirstDayOfWeek } from '#lib/i18n/region';
 import { getPlatform } from '#lib/platform/index';
 import { analyticsState } from '#lib/state/analytics.svelte';
@@ -31,7 +30,7 @@ let savingName = $state(false);
 let countryPickerOpen = $state(false);
 let cuisineSearch = $state('');
 
-const filteredCuisineCatalog = $derived(searchCuisineCatalog(cuisineSearch));
+const filteredCuisines = $derived(searchCuisineCategories(cuisineSearch));
 
 onMount(() => {
   void liftingState.ensureLoaded();
@@ -221,13 +220,13 @@ async function handleToggleNotifications(enabled: boolean) {
       />
     </div>
 
-    <!-- Cuisine Preferences (Country -> Region -> Cuisine) -->
+    <!-- Cuisine Preferences -->
     <div class="pt-3 border-t border-[var(--border)] space-y-3">
       <div class="flex flex-wrap items-center justify-between gap-2">
         <div>
           <p class="text-sm font-semibold">Cuisine Preferences</p>
           <p class="text-xs text-[var(--text-muted)]">
-            Prioritize foods from your favorite cuisines in search and suggestions. You can still log any food.
+            Prioritize foods from your preferred cuisines in search and suggestions. You can still log any food.
           </p>
         </div>
         {#if appState.cuisinePreferences.length > 0}
@@ -237,84 +236,29 @@ async function handleToggleNotifications(enabled: boolean) {
         {/if}
       </div>
 
-      {#if appState.cuisinePreferences.length > 0}
-        <div class="flex flex-wrap gap-1.5">
-          {#each appState.cuisinePreferences as cid (cid)}
-            {@const c = findCuisineById(cid)}
-            {#if c}
-              <button
-                type="button"
-                onclick={() => void appState.toggleCuisinePreference(cid)}
-                class="inline-flex items-center gap-1 rounded-full bg-[var(--accent)] px-2.5 py-1 text-[11px] font-semibold text-[var(--accent-fg)] cursor-pointer"
-              >
-                <span>{c.name}</span>
-                <Icon name="x" size={12} />
-              </button>
-            {/if}
-          {/each}
-        </div>
-      {/if}
-
       <input
         bind:value={cuisineSearch}
-        placeholder="Search country, region, or cuisine (e.g. Ethiopia, Tigray, Eritrea)..."
+        placeholder="Search cuisines..."
         class="w-full min-h-[40px] rounded-xl border border-[var(--border)] bg-[var(--bg-elevated)] px-3 text-xs outline-none focus:border-[var(--accent)]"
       />
 
-      <div class="space-y-3 max-h-80 overflow-y-auto pr-0.5">
-        {#each filteredCuisineCatalog as country (country.countryCode)}
-          <div class="rounded-2xl border border-[var(--border)] bg-[var(--bg-elevated)] p-3 space-y-2.5">
-            <p class="text-xs font-bold uppercase tracking-wider text-[var(--text-muted)]">
-              {country.countryName}
-            </p>
-            <div class="space-y-2">
-              {#each country.regions as reg (`${country.countryCode}:${reg.regionName}`)}
-                <div class="space-y-1.5">
-                  <p class="text-[11px] font-medium text-[var(--text-subtle)]">{reg.regionName}</p>
-                  <div class="flex flex-wrap gap-1.5">
-                    {#each reg.cuisines as cuisine (cuisine.id)}
-                      {@const selected = appState.cuisinePreferences.includes(cuisine.id)}
-                      <button
-                        type="button"
-                        onclick={() => void appState.toggleCuisinePreference(cuisine.id)}
-                        class="min-h-[34px] rounded-full border px-3 py-1 text-xs font-medium transition cursor-pointer inline-flex items-center gap-1.5 {selected
-                          ? 'border-[var(--accent)] bg-[var(--accent-soft)] text-[var(--accent)] font-semibold'
-                          : 'border-[var(--border)] bg-[var(--bg-card)] text-[var(--text-muted)] hover:text-[var(--text)]'}"
-                        title={cuisine.description}
-                      >
-                        {#if selected}
-                          <Icon name="check" size={12} />
-                        {/if}
-                        <span>{cuisine.name}</span>
-                      </button>
-                    {/each}
-                  </div>
-                </div>
-              {/each}
-            </div>
-          </div>
+      <div class="flex flex-wrap gap-2">
+        {#each filteredCuisines as cuisine (cuisine.id)}
+          {@const selected = appState.cuisinePreferences.includes(cuisine.id)}
+          <button
+            type="button"
+            onclick={() => void appState.toggleCuisinePreference(cuisine.id)}
+            class="min-h-[36px] rounded-full border px-3.5 py-1.5 text-xs font-medium transition cursor-pointer inline-flex items-center gap-1.5 {selected
+              ? 'border-[var(--accent)] bg-[var(--accent-soft)] text-[var(--accent)] font-semibold'
+              : 'border-[var(--border)] bg-[var(--bg-elevated)] text-[var(--text-muted)] hover:text-[var(--text)]'}"
+          >
+            {#if selected}
+              <Icon name="check" size={12} />
+            {/if}
+            <span>{cuisine.name}</span>
+          </button>
         {:else}
-          <p class="text-xs text-[var(--text-muted)] text-center py-3">No matching cuisines found.</p>
-        {/each}
-      </div>
-    </div>
-
-    <!-- Food > Cuisine Packs -->
-    <div class="pt-3 border-t border-[var(--border)] space-y-2.5">
-      <div>
-        <p class="text-sm font-semibold">Food · Cuisine Packs</p>
-        <p class="text-xs text-[var(--text-muted)]">Enable regional food packs to surface them in food search. All packs start off by default.</p>
-      </div>
-      <div class="space-y-2">
-        {#each CUISINE_PACKS.filter((p) => p.presets.length > 0) as pack (pack.id)}
-          <div class="rounded-2xl border border-[var(--border)] bg-[var(--bg-elevated)] px-3 py-2.5">
-            <Switch
-              checked={appState.enabledCuisinePacks.includes(pack.id)}
-              label={`${pack.name} (${pack.regionLabel})`}
-              onchange={(v) => void appState.toggleCuisinePack(pack.id as CuisinePackId, v)}
-            />
-            <p class="text-[11px] text-[var(--text-muted)] mt-0.5">{pack.description}</p>
-          </div>
+          <p class="text-xs text-[var(--text-muted)] py-2">No matching cuisines found.</p>
         {/each}
       </div>
     </div>
