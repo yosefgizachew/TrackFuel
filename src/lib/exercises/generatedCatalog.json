@@ -59325,7 +59325,22 @@
     "approximate_demo": false,
     "source": "curated",
     "user_id": null,
-    "media": []
+    "media": [
+      {
+        "type": "image",
+        "url": "./media/exercises/Lying_Face_Up_Plate_Neck_Resistance/0.webp",
+        "posterUrl": "./media/exercises/Lying_Face_Up_Plate_Neck_Resistance/0-thumb.webp",
+        "commercialOk": false,
+        "attributionText": "Free Exercise DB (CC0 / Public Domain)"
+      },
+      {
+        "type": "image",
+        "url": "./media/exercises/Lying_Face_Up_Plate_Neck_Resistance/1.webp",
+        "posterUrl": "./media/exercises/Lying_Face_Up_Plate_Neck_Resistance/1-thumb.webp",
+        "commercialOk": false,
+        "attributionText": "Free Exercise DB (CC0 / Public Domain)"
+      }
+    ]
   },
   {
     "id": "lying-neck-extension-weighted",
@@ -59364,7 +59379,22 @@
     "approximate_demo": false,
     "source": "curated",
     "user_id": null,
-    "media": []
+    "media": [
+      {
+        "type": "image",
+        "url": "./media/exercises/Lying_Face_Down_Plate_Neck_Resistance/0.webp",
+        "posterUrl": "./media/exercises/Lying_Face_Down_Plate_Neck_Resistance/0-thumb.webp",
+        "commercialOk": false,
+        "attributionText": "Free Exercise DB (CC0 / Public Domain)"
+      },
+      {
+        "type": "image",
+        "url": "./media/exercises/Lying_Face_Down_Plate_Neck_Resistance/1.webp",
+        "posterUrl": "./media/exercises/Lying_Face_Down_Plate_Neck_Resistance/1-thumb.webp",
+        "commercialOk": false,
+        "attributionText": "Free Exercise DB (CC0 / Public Domain)"
+      }
+    ]
   },
   {
     "id": "iso-lateral-row-machine",
@@ -59442,7 +59472,22 @@
     "approximate_demo": false,
     "source": "curated",
     "user_id": null,
-    "media": []
+    "media": [
+      {
+        "type": "image",
+        "url": "./media/exercises/Leverage_Chest_Press/0.webp",
+        "posterUrl": "./media/exercises/Leverage_Chest_Press/0-thumb.webp",
+        "commercialOk": false,
+        "attributionText": "Free Exercise DB (CC0 / Public Domain)"
+      },
+      {
+        "type": "image",
+        "url": "./media/exercises/Leverage_Chest_Press/1.webp",
+        "posterUrl": "./media/exercises/Leverage_Chest_Press/1-thumb.webp",
+        "commercialOk": false,
+        "attributionText": "Free Exercise DB (CC0 / Public Domain)"
+      }
+    ]
   },
   {
     "id": "seated-cable-row-bar-wide-grip",
@@ -59559,7 +59604,22 @@
     "approximate_demo": false,
     "source": "curated",
     "user_id": null,
-    "media": []
+    "media": [
+      {
+        "type": "image",
+        "url": "./media/exercises/Butterfly/0.webp",
+        "posterUrl": "./media/exercises/Butterfly/0-thumb.webp",
+        "commercialOk": false,
+        "attributionText": "Free Exercise DB (CC0 / Public Domain)"
+      },
+      {
+        "type": "image",
+        "url": "./media/exercises/Butterfly/1.webp",
+        "posterUrl": "./media/exercises/Butterfly/1-thumb.webp",
+        "commercialOk": false,
+        "attributionText": "Free Exercise DB (CC0 / Public Domain)"
+      }
+    ]
   },
   {
     "id": "seated-cable-row-v-grip-cable",
@@ -59598,7 +59658,22 @@
     "approximate_demo": false,
     "source": "curated",
     "user_id": null,
-    "media": []
+    "media": [
+      {
+        "type": "image",
+        "url": "./media/exercises/Seated_Cable_Rows/0.webp",
+        "posterUrl": "./media/exercises/Seated_Cable_Rows/0-thumb.webp",
+        "commercialOk": false,
+        "attributionText": "Free Exercise DB (CC0 / Public Domain)"
+      },
+      {
+        "type": "image",
+        "url": "./media/exercises/Seated_Cable_Rows/1.webp",
+        "posterUrl": "./media/exercises/Seated_Cable_Rows/1-thumb.webp",
+        "commercialOk": false,
+        "attributionText": "Free Exercise DB (CC0 / Public Domain)"
+      }
+    ]
   },
   {
     "id": "chest-supported-y-raise-dumbbell",
@@ -59676,7 +59751,22 @@
     "approximate_demo": false,
     "source": "curated",
     "user_id": null,
-    "media": []
+    "media": [
+      {
+        "type": "image",
+        "url": "./media/exercises/Thigh_Adductor/0.webp",
+        "posterUrl": "./media/exercises/Thigh_Adductor/0-thumb.webp",
+        "commercialOk": false,
+        "attributionText": "Free Exercise DB (CC0 / Public Domain)"
+      },
+      {
+        "type": "image",
+        "url": "./media/exercises/Thigh_Adductor/1.webp",
+        "posterUrl": "./media/exercises/Thigh_Adductor/1-thumb.webp",
+        "commercialOk": false,
+        "attributionText": "Free Exercise DB (CC0 / Public Domain)"
+      }
+    ]
   },
   {
     "id": "triceps-kickback-cable",
@@ -59754,7 +59844,22 @@
     "approximate_demo": false,
     "source": "curated",
     "user_id": null,
-    "media": []
+    "media": [
+      {
+        "type": "image",
+        "url": "./media/exercises/Bent_Over_Two-Arm_Long_Bar_Row/0.webp",
+        "posterUrl": "./media/exercises/Bent_Over_Two-Arm_Long_Bar_Row/0-thumb.webp",
+        "commercialOk": false,
+        "attributionText": "Free Exercise DB (CC0 / Public Domain)"
+      },
+      {
+        "type": "image",
+        "url": "./media/exercises/Bent_Over_Two-Arm_Long_Bar_Row/1.webp",
+        "posterUrl": "./media/exercises/Bent_Over_Two-Arm_Long_Bar_Row/1-thumb.webp",
+        "commercialOk": false,
+        "attributionText": "Free Exercise DB (CC0 / Public Domain)"
+      }
+    ]
   },
   {
     "id": "preacher-curl-dumbbell",
@@ -59793,7 +59898,22 @@
     "approximate_demo": false,
     "source": "curated",
     "user_id": null,
-    "media": []
+    "media": [
+      {
+        "type": "image",
+        "url": "./media/exercises/Two-Arm_Dumbbell_Preacher_Curl/0.webp",
+        "posterUrl": "./media/exercises/Two-Arm_Dumbbell_Preacher_Curl/0-thumb.webp",
+        "commercialOk": false,
+        "attributionText": "Free Exercise DB (CC0 / Public Domain)"
+      },
+      {
+        "type": "image",
+        "url": "./media/exercises/Two-Arm_Dumbbell_Preacher_Curl/1.webp",
+        "posterUrl": "./media/exercises/Two-Arm_Dumbbell_Preacher_Curl/1-thumb.webp",
+        "commercialOk": false,
+        "attributionText": "Free Exercise DB (CC0 / Public Domain)"
+      }
+    ]
   },
   {
     "id": "high-cable-fly-crossovers",
@@ -59832,7 +59952,22 @@
     "approximate_demo": false,
     "source": "curated",
     "user_id": null,
-    "media": []
+    "media": [
+      {
+        "type": "image",
+        "url": "./media/exercises/Cable_Crossover/0.webp",
+        "posterUrl": "./media/exercises/Cable_Crossover/0-thumb.webp",
+        "commercialOk": false,
+        "attributionText": "Free Exercise DB (CC0 / Public Domain)"
+      },
+      {
+        "type": "image",
+        "url": "./media/exercises/Cable_Crossover/1.webp",
+        "posterUrl": "./media/exercises/Cable_Crossover/1-thumb.webp",
+        "commercialOk": false,
+        "attributionText": "Free Exercise DB (CC0 / Public Domain)"
+      }
+    ]
   },
   {
     "id": "chest-supported-row-machine",
@@ -59988,7 +60123,22 @@
     "approximate_demo": false,
     "source": "curated",
     "user_id": null,
-    "media": []
+    "media": [
+      {
+        "type": "image",
+        "url": "./media/exercises/Cable_Rear_Delt_Fly/0.webp",
+        "posterUrl": "./media/exercises/Cable_Rear_Delt_Fly/0-thumb.webp",
+        "commercialOk": false,
+        "attributionText": "Free Exercise DB (CC0 / Public Domain)"
+      },
+      {
+        "type": "image",
+        "url": "./media/exercises/Cable_Rear_Delt_Fly/1.webp",
+        "posterUrl": "./media/exercises/Cable_Rear_Delt_Fly/1-thumb.webp",
+        "commercialOk": false,
+        "attributionText": "Free Exercise DB (CC0 / Public Domain)"
+      }
+    ]
   },
   {
     "id": "bulgarian-split-squat",
@@ -60105,7 +60255,22 @@
     "approximate_demo": false,
     "source": "curated",
     "user_id": null,
-    "media": []
+    "media": [
+      {
+        "type": "image",
+        "url": "./media/exercises/Kettlebell_Turkish_Get-Up_Squat_style/0.webp",
+        "posterUrl": "./media/exercises/Kettlebell_Turkish_Get-Up_Squat_style/0-thumb.webp",
+        "commercialOk": false,
+        "attributionText": "Free Exercise DB (CC0 / Public Domain)"
+      },
+      {
+        "type": "image",
+        "url": "./media/exercises/Kettlebell_Turkish_Get-Up_Squat_style/1.webp",
+        "posterUrl": "./media/exercises/Kettlebell_Turkish_Get-Up_Squat_style/1-thumb.webp",
+        "commercialOk": false,
+        "attributionText": "Free Exercise DB (CC0 / Public Domain)"
+      }
+    ]
   },
   {
     "id": "row-band",

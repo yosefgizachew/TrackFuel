@@ -1,6 +1,12 @@
 import generatedCatalog from './generatedCatalog.json';
 import { canonicalKey, formatExerciseName, generateAliases, normalizeName } from './naming';
-import type { EquipmentSlug, ExerciseNameStyle, ExerciseRecord, MuscleSlug } from './types';
+import {
+  MUSCLE_GROUPS,
+  type EquipmentSlug,
+  type ExerciseNameStyle,
+  type ExerciseRecord,
+  type MuscleSlug,
+} from './types';
 
 export const BUILTIN_EXERCISES: ExerciseRecord[] = (generatedCatalog as ExerciseRecord[]).map((ex) => ({
   ...ex,
@@ -148,6 +154,27 @@ export function filterExercises(
     if (a.is_featured !== b.is_featured) return a.is_featured ? -1 : 1;
     return a.popularity_rank - b.popularity_rank || a.name.localeCompare(b.name);
   });
+}
+
+export function getAvailableRegionsForMuscle(
+  muscle: MuscleSlug,
+  catalog: ExerciseRecord[],
+): string[] {
+  const populated = new Set<string>();
+  for (const ex of catalog) {
+    if (ex.primary_muscle === muscle && ex.region_emphasis && ex.region_emphasis !== 'general') {
+      populated.add(ex.region_emphasis);
+    }
+  }
+  const meta = MUSCLE_GROUPS.find((m) => m.slug === muscle);
+  const ordered: string[] = [];
+  for (const r of meta?.regions ?? []) {
+    if (populated.has(r)) ordered.push(r);
+  }
+  for (const r of populated) {
+    if (!ordered.includes(r)) ordered.push(r);
+  }
+  return ordered;
 }
 
 export function findSubstitutes(

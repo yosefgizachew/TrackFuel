@@ -1,6 +1,7 @@
 import { APP_NAME } from '#lib/brand';
 import { idbGet, idbPut } from '#lib/db/idb';
 import type { CustomFoodRecord } from '#lib/db/types';
+import { getCuisineKeywords, getEnabledPacksFromCuisines } from '#lib/foodPresets/cuisines';
 import { type CuisinePackId, getEnabledPackPresets } from '#lib/foodPresets/packs';
 import type { EthiopianPreset, PresetOverrideMap } from '#lib/foodPresets/types';
 import { assertUniqueKeys } from '#lib/utils/keys';
@@ -56,6 +57,7 @@ export function rankLocalFoodHits(
     customFoods: CustomFoodRecord[];
     recentFoods?: Array<{ name: string; kcal: number; protein_g: number; carbs_g: number; fat_g: number }>;
     enabledCuisinePacks?: CuisinePackId[];
+    preferredCuisines?: string[];
     presetOverrides?: PresetOverrideMap;
     ethiopianPresets?: EthiopianPreset[];
     usdaRows: CompactUsdaTuple[];
@@ -110,10 +112,16 @@ export function rankLocalFoodHits(
     else customHits.push(hit);
   }
 
-  // 2. Enabled cuisine packs only (none enabled by default)
+  // 2. Enabled cuisine packs + cuisine preferences from profile
+  const effectivePacks = Array.from(
+    new Set([
+      ...(opts.enabledCuisinePacks ?? []),
+      ...getEnabledPacksFromCuisines(opts.preferredCuisines ?? []),
+    ]),
+  );
   const packItems =
-    opts.enabledCuisinePacks && opts.enabledCuisinePacks.length > 0
-      ? getEnabledPackPresets(opts.enabledCuisinePacks, opts.presetOverrides)
+    effectivePacks.length > 0
+      ? getEnabledPackPresets(effectivePacks, opts.presetOverrides)
       : (opts.ethiopianPresets ?? []).map((p) => ({ ...p, packId: 'ethiopian_eritrean' as CuisinePackId }));
 
   const cuisineHits: FoodSearchHit[] = [];
@@ -134,12 +142,14 @@ export function rankLocalFoodHits(
     });
   }
 
-  // 3. Global USDA base
-  const usdaHits: FoodSearchHit[] = [];
+  // 3. Global USDA base (prioritize items matching user's preferred cuisine keywords without restricting others)
+  const prefKeywords = getCuisineKeywords(opts.preferredCuisines ?? []);
+  const usdaPreferred: FoodSearchHit[] = [];
+  const usdaOther: FoodSearchHit[] = [];
   for (const row of opts.usdaRows) {
     if (!matches(row[2])) continue;
     const firstPortion = row[7]?.[0];
-    usdaHits.push({
+    const hit: FoodSearchHit = {
       id: `usda-${row[0]}`,
       source: 'usda',
       name: row[2],
@@ -149,9 +159,16 @@ export function rankLocalFoodHits(
       protein_g: row[4],
       carbs_g: row[5],
       fat_g: row[6],
-    });
-    if (usdaHits.length >= limit) break;
+    };
+    const lowName = row[2].toLowerCase();
+    if (prefKeywords.length > 0 && prefKeywords.some((kw) => lowName.includes(kw))) {
+      usdaPreferred.push(hit);
+    } else {
+      usdaOther.push(hit);
+    }
+    if (usdaPreferred.length + usdaOther.length >= limit * 2 && usdaPreferred.length >= limit) break;
   }
+  const usdaHits = [...usdaPreferred, ...usdaOther].slice(0, limit);
 
   return assertUniqueKeys(
     [...recentHits, ...favHits, ...customHits, ...cuisineHits, ...usdaHits],

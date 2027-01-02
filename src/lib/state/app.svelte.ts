@@ -36,6 +36,7 @@ import {
   type CuisinePackId,
   DEFAULT_ETHIOPIAN_PRESETS,
   type EthiopianPreset,
+  getEnabledPacksFromCuisines,
   mergePresetOverrides,
   type PresetOverrideMap,
 } from '#lib/foodPresets/index';
@@ -179,6 +180,17 @@ class AppState {
   );
 
   readonly units = $derived<UnitSystem>(this.profile?.units ?? 'kg');
+
+  readonly cuisinePreferences = $derived<string[]>(this.profile?.preferred_foods ?? []);
+
+  readonly effectiveCuisinePacks = $derived<CuisinePackId[]>(
+    Array.from(
+      new Set([
+        ...this.enabledCuisinePacks,
+        ...getEnabledPacksFromCuisines(this.cuisinePreferences),
+      ]),
+    ),
+  );
 
   get isCloudUser(): boolean {
     return Boolean(authState.user && !authState.user.isLocalOnly);
@@ -810,6 +822,31 @@ class AppState {
   async setCuisinePacks(packs: CuisinePackId[]): Promise<void> {
     this.enabledCuisinePacks = [...new Set(packs)];
     await idbPut('meta', { key: 'enabled_cuisine_packs_v1', value: $state.snapshot(this.enabledCuisinePacks) });
+  }
+
+  async setCuisinePreferences(cuisineIds: string[]): Promise<void> {
+    const unique = [...new Set(cuisineIds.map((id) => id.trim()).filter(Boolean))];
+    if (this.profile) {
+      const updated: ProfileRecord = {
+        ...$state.snapshot(this.profile),
+        preferred_foods: unique,
+        updated_at: nowIso(),
+      };
+      this.profile = updated;
+      await queueLocalWrite('profiles', updated as unknown as Record<string, unknown>, this.isCloudUser);
+      await this.syncNow();
+    }
+    const derivedPacks = getEnabledPacksFromCuisines(unique);
+    const mergedPacks = [...new Set([...this.enabledCuisinePacks, ...derivedPacks])];
+    await this.setCuisinePacks(mergedPacks);
+  }
+
+  async toggleCuisinePreference(cuisineId: string): Promise<void> {
+    const current = this.cuisinePreferences;
+    const next = current.includes(cuisineId)
+      ? current.filter((id) => id !== cuisineId)
+      : [...current, cuisineId];
+    await this.setCuisinePreferences(next);
   }
 
   async toggleCuisinePack(packId: CuisinePackId, enabled: boolean): Promise<void> {

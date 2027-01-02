@@ -273,7 +273,8 @@ const globalLocalHits = $derived.by(() => {
   return rankLocalFoodHits(q, {
     customFoods: appState.activeCustomFoods,
     recentFoods: appState.foods.slice(0, 30),
-    enabledCuisinePacks: appState.enabledCuisinePacks,
+    enabledCuisinePacks: appState.effectiveCuisinePacks,
+    preferredCuisines: appState.cuisinePreferences,
     presetOverrides: appState.presetOverrides,
     usdaRows,
     limit: 40,

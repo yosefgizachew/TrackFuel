@@ -4,12 +4,14 @@
   import {
     EQUIPMENT_LABELS,
     filterExercises,
+    getAvailableRegionsForMuscle,
     MUSCLE_GROUPS,
     type EquipmentSlug,
     type MuscleSlug,
   } from '#lib/exercises/index';
   import { appState } from '#lib/state/app.svelte';
   import { liftingState } from '#lib/state/lifting.svelte';
+  import ExerciseThumb from '../../components/ExerciseThumb.svelte';
   import Icon from '../../components/Icon.svelte';
   import MuscleMap from '../../components/MuscleMap.svelte';
   import PickerSheet, { type PickerOption } from '../../components/ui/PickerSheet.svelte';
@@ -44,6 +46,16 @@
   const activeMuscleMeta = $derived(
     selectedMuscle ? (MUSCLE_GROUPS.find((m) => m.slug === selectedMuscle) ?? null) : null,
   );
+
+  const availableRegions = $derived(
+    selectedMuscle ? getAvailableRegionsForMuscle(selectedMuscle, liftingState.allExercises) : [],
+  );
+
+  $effect(() => {
+    if (regionFilter !== 'all' && !availableRegions.includes(regionFilter)) {
+      regionFilter = 'all';
+    }
+  });
 
   const filteredList = $derived(
     filterExercises(liftingState.allExercises, {
@@ -212,7 +224,7 @@
           My equipment only
         </button>
       {/if}
-      {#if activeMuscleMeta}
+      {#if activeMuscleMeta && availableRegions.length > 0}
         <div class="w-36">
           <SelectTrigger
             valueLabel={regionFilter === 'all' ? 'All regions' : regionFilter.replace(/_/g, ' ')}
@@ -293,18 +305,7 @@
         {@const dispName = liftingState.displayName(ex)}
         <div class="flex items-center justify-between gap-2 rounded-2xl border border-[var(--border)] bg-[var(--bg-card)] px-4 py-3">
           <a href={resolve('/exercises/[slug]', { slug: ex.slug })} class="flex items-center gap-3 min-w-0 flex-1">
-            {#if ex.media?.[0]}
-              <img
-                src={ex.media[0].posterUrl ?? ex.media[0].url}
-                alt=""
-                loading="lazy"
-                class="h-11 w-11 rounded-xl bg-zinc-100 object-cover shrink-0 border border-[var(--border)]"
-              />
-            {:else}
-              <div class="h-11 w-11 rounded-xl bg-[var(--bg-elevated)] border border-[var(--border)] flex items-center justify-center shrink-0">
-                <MuscleMap primary={ex.primary_muscle} size={34} />
-              </div>
-            {/if}
+            <ExerciseThumb exercise={ex} size="md" />
             <div class="min-w-0 flex-1">
               <p class="text-sm font-semibold truncate">{dispName}</p>
               <p class="text-[11px] text-[var(--text-muted)] truncate flex items-center gap-1.5">
@@ -360,7 +361,7 @@
   value={regionFilter}
   options={[
     { value: 'all', label: 'All regions' },
-    ...(activeMuscleMeta?.regions ?? []).map((r) => ({ value: r, label: r.replace(/_/g, ' ') })),
+    ...availableRegions.map((r) => ({ value: r, label: r.replace(/_/g, ' ') })),
   ]}
   onSelect={(v) => (regionFilter = v)}
   onClose={() => (regionPickerOpen = false)}

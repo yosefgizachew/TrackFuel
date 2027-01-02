@@ -228,4 +228,41 @@ describe('PR math & weekly hard sets', () => {
     expect(emptyPlan.mode).toBe('muscle-map');
     expect(emptyPlan.frames).toEqual([]);
   });
+
+  it('returns only populated muscle regions and verifies linked exercise media exists', async () => {
+    const { existsSync } = await import('node:fs');
+    const { resolve } = await import('node:path');
+    const { BUILTIN_EXERCISES, filterExercises, getAvailableRegionsForMuscle } = await import(
+      '../exercises/catalog'
+    );
+
+    for (const mg of MUSCLE_GROUPS) {
+      const regions = getAvailableRegionsForMuscle(mg.slug, BUILTIN_EXERCISES);
+      for (const region of regions) {
+        const matches = filterExercises(BUILTIN_EXERCISES, { muscle: mg.slug, region });
+        expect(matches.length).toBeGreaterThan(0);
+      }
+    }
+
+    for (const id of [
+      'chest-fly-machine',
+      'hip-adduction-machine',
+      'preacher-curl-dumbbell',
+      'rear-delt-reverse-fly-cable',
+      'high-cable-fly-crossovers',
+      'turkish-get-up-kettlebell',
+      'iso-lateral-chest-press-machine',
+      'lying-neck-curls-weighted',
+      'lying-neck-extension-weighted',
+      'seated-cable-row-v-grip-cable',
+      'landmine-row',
+    ]) {
+      const ex = BUILTIN_EXERCISES.find((e) => e.id === id);
+      expect(ex?.media.length).toBeGreaterThanOrEqual(2);
+      for (const m of ex?.media ?? []) {
+        const rel = m.url.replace(/^\.\//, '');
+        expect(existsSync(resolve(process.cwd(), 'static', rel))).toBe(true);
+      }
+    }
+  });
 });

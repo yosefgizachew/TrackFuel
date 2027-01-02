@@ -31,11 +31,18 @@
     }, 800);
     return () => clearInterval(id);
   });
+const hasImageMedia = $derived(
+  !imageError && (plan.mode === 'frames' || plan.mode === 'image') && plan.frames.length > 0,
+);
 </script>
 
-<!-- Fixed-height light background pane prevents layout shift -->
-<div class="relative w-full {compact ? 'h-40 rounded-2xl' : 'h-56 rounded-3xl'} bg-zinc-100 text-zinc-900 overflow-hidden flex items-center justify-center border border-[var(--border)]">
-  {#if !imageError && (plan.mode === 'frames' || plan.mode === 'image') && plan.frames.length > 0}
+<!-- Fixed-height container prevents layout shift; uses theme surface for MuscleMap fallback -->
+<div
+  class="relative w-full {compact ? 'h-40 rounded-2xl' : 'h-56 rounded-3xl'} {hasImageMedia
+    ? 'bg-zinc-100 text-zinc-900'
+    : 'bg-[var(--bg-elevated)] text-[var(--text)]'} overflow-hidden flex items-center justify-center border border-[var(--border)]"
+>
+  {#if hasImageMedia}
     <button
       type="button"
       onclick={() => (fullscreenOpen = true)}
@@ -53,10 +60,15 @@
       {/each}
     </button>
   {:else}
-    <MuscleMap primary={exercise.primary_muscle} secondary={exercise.secondary_muscles} size={compact ? 130 : 185} />
+    <div class="flex flex-col items-center justify-center gap-1.5">
+      <MuscleMap primary={exercise.primary_muscle} secondary={exercise.secondary_muscles} size={compact ? 124 : 172} />
+      <span class="rounded-full border border-[var(--border)] bg-[var(--bg-card)] px-2.5 py-0.5 text-[10px] font-medium text-[var(--text-muted)]">
+        Target muscle diagram
+      </span>
+    </div>
   {/if}
 
-  {#if plan.mode === 'frames'}
+  {#if hasImageMedia && plan.mode === 'frames'}
     <button
       type="button"
       onclick={() => (paused = !paused)}

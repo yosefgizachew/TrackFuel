@@ -20,6 +20,7 @@
   import { displayToKg, formatShortDate, kgToDisplay } from '#lib/units/convert';
   import ExerciseMediaPlayer from '../../components/ExerciseMediaPlayer.svelte';
   import Icon from '../../components/Icon.svelte';
+  import ExerciseThumb from '../../components/ExerciseThumb.svelte';
   import MuscleMap from '../../components/MuscleMap.svelte';
   import SectionCsvSheet from '../../components/SectionCsvSheet.svelte';
   import SessionFeedbackSheet from '../../components/SessionFeedbackSheet.svelte';
@@ -1033,18 +1034,7 @@
               : 'border-[var(--border)] bg-[var(--bg-card)] hover:bg-[var(--bg-hover)]'}"
           >
             <div class="flex items-center gap-2.5 min-w-0 pr-2">
-              {#if ex.media?.[0]}
-                <img
-                  src={ex.media[0].posterUrl ?? ex.media[0].url}
-                  alt=""
-                  loading="lazy"
-                  class="h-10 w-10 rounded-lg bg-zinc-100 object-cover shrink-0 border border-[var(--border)]"
-                />
-              {:else}
-                <div class="h-10 w-10 rounded-lg bg-[var(--bg-elevated)] border border-[var(--border)] flex items-center justify-center shrink-0">
-                  <MuscleMap primary={ex.primary_muscle} size={32} />
-                </div>
-              {/if}
+              <ExerciseThumb exercise={ex} size="sm" />
               <div class="min-w-0">
                 <p class="text-sm font-semibold truncate">{ex.name}</p>
                 <p class="text-[11px] text-[var(--text-muted)]">{ex.primary_muscle} · {ex.equipment.map((e) => EQUIPMENT_LABELS[e]).join(', ')}</p>
